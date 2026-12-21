@@ -1,28 +1,6 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
-import Clients from "@/components/Clients";
-import Contact from "@/components/Contact";
-import styles from "./page.module.css";
-
-const TITLE = "Why You Need Us | BigOne Agency";
-const DESCRIPTION =
-  "BigOne finds, screens and hires drivers for trucking companies, audits your hiring, and turns leads into people worth calling.";
-
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: "/why-you-need-us" },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    url: "/why-you-need-us",
-    siteName: "BigOne Agency",
-    locale: "en_US",
-    type: "website",
-  },
-  twitter: { card: "summary", title: TITLE, description: DESCRIPTION },
-};
+import styles from "./WhyUs.module.css";
 
 const REASONS = [
   {
@@ -58,14 +36,14 @@ const PLANS = [
   { drivers: 20, note: "For a fleet that hires every week." },
 ];
 
-export default function WhyYouNeedUs() {
+export default function WhyUs() {
   return (
-    <main className={styles.page}>
-      <section className={styles.hero}>
+    <section id="why" className={styles.page}>
+      <div className={styles.hero} data-nav-dark>
         <div className={styles.heroText}>
-          <h1>
+          <h2>
             Why you <span>need us.</span>
-          </h1>
+          </h2>
           <p>
             Trucks only earn when someone is driving them.
             We find the drivers, screen them and help you hire them.
@@ -76,44 +54,43 @@ export default function WhyYouNeedUs() {
           </a>
         </div>
         <Image
-          src="/semi-truck.png"
-          alt="Semi-truck with a trailer"
-          width={1080}
-          height={834}
-          priority
-          sizes="(max-width: 900px) 100vw, 58vw"
+          src="/premium-truck.webp"
+          alt="Black semi-truck with its headlights on"
+          width={1900}
+          height={1440}
+          sizes="(max-width: 900px) 100vw, 64vw"
           className={styles.truck}
         />
-      </section>
+      </div>
 
-      <section className="resp-section">
+      <div className="resp-section">
         <div className="resp-container">
-          <h2 className={styles.heading}>
+          <h3 className={styles.heading}>
             Five reasons<br />carriers call us.
-          </h2>
+          </h3>
           <div className={styles.reasons}>
             {REASONS.map(r => (
               <article key={r.title} className={styles.reason}>
-                <h3>{r.title}</h3>
+                <h4>{r.title}</h4>
                 <p>{r.problem}</p>
                 <p className={styles.answer}>{r.answer}</p>
               </article>
             ))}
           </div>
         </div>
-      </section>
+      </div>
 
-      <section className={`resp-section ${styles.plansSection}`}>
+      <div className={`resp-section ${styles.plansSection}`}>
         <div className="resp-container">
-          <h2 className={styles.heading}>
+          <h3 className={styles.heading}>
             How many drivers<br />do you need?
-          </h2>
+          </h3>
           <div className={styles.plans}>
             {PLANS.map(p => (
               <article key={p.drivers} className={styles.plan}>
-                <h3>
+                <h4>
                   <strong>{p.drivers}</strong> drivers a month
-                </h3>
+                </h4>
                 <p>{p.note}</p>
                 <a href="#contact" aria-label={`Get a quote for ${p.drivers} drivers a month`}>
                   Get a quote
@@ -123,10 +100,8 @@ export default function WhyYouNeedUs() {
             ))}
           </div>
         </div>
-      </section>
+      </div>
 
-      <Clients />
-      <Contact />
-    </main>
+    </section>
   );
 }

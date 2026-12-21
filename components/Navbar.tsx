@@ -7,8 +7,6 @@ import { MenuToggleIcon } from "@/components/ui/menu-toggle-icon";
 import { useScroll } from "@/components/ui/use-scroll";
 import { Layers, Building2, Users, Mail, ArrowRight, Home, CircleHelp } from "lucide-react";
 
-const WHY_PATH = "/why-you-need-us";
-
 const NAV_ITEMS = [
   { id: "home",     icon: <Home       size={14} />, label: "Home"     },
   { id: "services", icon: <Layers     size={14} />, label: "Services" },
@@ -25,11 +23,10 @@ export default function Navbar() {
 
   // Sections live on the home page, so from any other page go there first
   const goTo = (id: string) => {
-    const path = id === "why" ? WHY_PATH : "/";
-    const section = document.getElementById(id);
-    if (section) section.scrollIntoView({ behavior: "smooth" });
-    else if ((id === "home" || id === "why") && pathname === path) window.scrollTo({ top: 0, behavior: "smooth" });
-    else router.push(id === "home" || id === "why" ? path : `/#${id}`);
+    if (id === "home" && pathname === "/") window.scrollTo({ top: 0, behavior: "smooth" });
+    else if (id === "home") router.push("/");
+    else if (document.getElementById(id)) document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    else router.push(`/#${id}`);
   };
   const navItems = NAV_ITEMS.map(item => ({ ...item, onClick: () => goTo(item.id) }));
 
@@ -53,7 +50,13 @@ export default function Navbar() {
     const getY = () => window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
     const update = () => {
       const heroHeight = window.innerHeight * 0.9;
-      setIsDark(getY() < heroHeight);
+      // Dark blocks further down the page mark themselves with data-nav-dark
+      const navY = 40;
+      const overDarkBlock = Array.from(document.querySelectorAll("[data-nav-dark]")).some(el => {
+        const { top, bottom } = el.getBoundingClientRect();
+        return top <= navY && bottom >= navY;
+      });
+      setIsDark(getY() < heroHeight || overDarkBlock);
     };
     update();
     window.addEventListener("scroll", update, { passive: true });
@@ -108,9 +111,8 @@ export default function Navbar() {
         {/* LimelightNav — all sizes (icons only on mobile) */}
         <div className="flex">
           <LimelightNav
-            key={pathname}
             items={compact ? navItems.map(({ label, ...rest }) => ({ ...rest })) : navItems}
-            defaultActiveIndex={pathname === WHY_PATH ? NAV_ITEMS.findIndex(i => i.id === "why") : 0}
+            defaultActiveIndex={0}
             isDark={!scrolled || isDark}
             compact={compact}
             className={

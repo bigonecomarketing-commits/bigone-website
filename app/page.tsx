@@ -4,6 +4,7 @@ import Services             from "@/components/Services";
 import Clients              from "@/components/Clients";
 // import Testimonials         from "@/components/Testimonials";
 import TeamSection          from "@/components/TeamSection";
+import WhyUs                from "@/components/WhyUs";
 import Contact              from "@/components/Contact";
 
 export default function Home() {
@@ -16,6 +17,7 @@ export default function Home() {
       <Clients />
       {/* <Testimonials /> */}
       <TeamSection />
+      <WhyUs />
       <Contact />
     </main>
   );
