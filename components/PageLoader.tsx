@@ -6,7 +6,13 @@ export default function PageLoader() {
   const [fadeOut, setFadeOut] = useState(false);
 
   useEffect(() => {
-    const fadeTimer = setTimeout(() => setFadeOut(true), 2600);
+    const fadeTimer = setTimeout(() => {
+      // Sections change height while loading, so a link like /#why lands off target.
+      // Line it up again while the loader still covers the page.
+      const target = document.getElementById(window.location.hash.slice(1));
+      target?.scrollIntoView({ behavior: "instant" });
+      setFadeOut(true);
+    }, 2600);
     const hideTimer = setTimeout(() => setVisible(false), 3200);
     return () => { clearTimeout(fadeTimer); clearTimeout(hideTimer); };
   }, []);
