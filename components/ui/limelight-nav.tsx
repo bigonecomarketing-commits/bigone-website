@@ -99,7 +99,7 @@ export const LimelightNav = ({
               display: "flex",
               alignItems: "center",
               gap: 6,
-              padding: compact ? "0 10px" : "0 16px",
+              padding: compact ? "0 8px" : "0 16px",
               height: "100%",
               background: "none",
               border: "none",

@@ -1,24 +1,38 @@
 "use client";
 import React from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { LimelightNav } from "@/components/ui/limelight-nav";
 import { MenuToggleIcon } from "@/components/ui/menu-toggle-icon";
 import { useScroll } from "@/components/ui/use-scroll";
-import { Layers, Building2, Users, Mail, ArrowRight, Home } from "lucide-react";
+import { Layers, Building2, Users, Mail, ArrowRight, Home, CircleHelp } from "lucide-react";
 
-const scrollTo = (id: string) =>
-  document.querySelector(`#${id}`)?.scrollIntoView({ behavior: "smooth" });
+const WHY_PATH = "/why-you-need-us";
 
 const NAV_ITEMS = [
-  { id: "home",     icon: <Home      size={14} />, label: "Home",     onClick: () => window.scrollTo({ top: 0, behavior: "smooth" }) },
-  { id: "services", icon: <Layers    size={14} />, label: "Services", onClick: () => scrollTo("services")  },
-  { id: "clients",  icon: <Building2 size={14} />, label: "Clients",  onClick: () => scrollTo("clients")   },
-  { id: "team",     icon: <Users     size={14} />, label: "Team",     onClick: () => scrollTo("team")      },
-  { id: "contact",  icon: <Mail      size={14} />, label: "Contact",  onClick: () => scrollTo("contact")   },
+  { id: "home",     icon: <Home       size={14} />, label: "Home"     },
+  { id: "services", icon: <Layers     size={14} />, label: "Services" },
+  { id: "clients",  icon: <Building2  size={14} />, label: "Clients"  },
+  { id: "team",     icon: <Users      size={14} />, label: "Team"     },
+  { id: "why",      icon: <CircleHelp size={14} />, label: "Why Us"   },
+  { id: "contact",  icon: <Mail       size={14} />, label: "Contact"  },
 ];
 
 export default function Navbar() {
+  const router = useRouter();
+  const pathname = usePathname();
   const [open, setOpen] = React.useState(false);
+
+  // Sections live on the home page, so from any other page go there first
+  const goTo = (id: string) => {
+    const path = id === "why" ? WHY_PATH : "/";
+    const section = document.getElementById(id);
+    if (section) section.scrollIntoView({ behavior: "smooth" });
+    else if ((id === "home" || id === "why") && pathname === path) window.scrollTo({ top: 0, behavior: "smooth" });
+    else router.push(id === "home" || id === "why" ? path : `/#${id}`);
+  };
+  const navItems = NAV_ITEMS.map(item => ({ ...item, onClick: () => goTo(item.id) }));
+
   const scrolled = useScroll(80);
   const [compact, setCompact] = React.useState(true);
   const headerRef = React.useRef<HTMLElement>(null);
@@ -26,7 +40,7 @@ export default function Navbar() {
   React.useEffect(() => {
     if (!headerRef.current) return;
     const ro = new ResizeObserver(entries => {
-      setCompact(entries[0].contentRect.width < 768);
+      setCompact(entries[0].target.clientWidth < 1040);
     });
     ro.observe(headerRef.current);
     return () => ro.disconnect();
@@ -72,14 +86,14 @@ export default function Navbar() {
           "mx-auto flex h-16 items-center justify-between transition-all duration-500 ease-out",
           scrolled && !open
             ? isDark
-              ? "max-w-[920px] rounded-2xl border border-white/20 bg-white/10 px-4 shadow-[0_8px_32px_rgba(0,0,0,0.12),inset_0_1px_0_rgba(255,255,255,0.2)] backdrop-blur-2xl h-[48px]"
-              : "max-w-[920px] rounded-2xl border border-black/10 bg-black/8 px-4 shadow-[0_8px_32px_rgba(0,0,0,0.08),inset_0_1px_0_rgba(255,255,255,0.6)] backdrop-blur-2xl h-[48px]"
+              ? "max-w-[1040px] rounded-2xl border border-white/20 bg-white/10 px-4 shadow-[0_8px_32px_rgba(0,0,0,0.12),inset_0_1px_0_rgba(255,255,255,0.2)] backdrop-blur-2xl h-[48px]"
+              : "max-w-[1040px] rounded-2xl border border-black/10 bg-black/8 px-4 shadow-[0_8px_32px_rgba(0,0,0,0.08),inset_0_1px_0_rgba(255,255,255,0.6)] backdrop-blur-2xl h-[48px]"
             : "max-w-7xl bg-transparent px-6 lg:px-8",
         )}
       >
         {/* Logo */}
         <button
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          onClick={() => goTo("home")}
           style={{
             background: "none", border: "none", cursor: "pointer",
             fontFamily: "var(--font-display)", fontWeight: 700,
@@ -94,8 +108,9 @@ export default function Navbar() {
         {/* LimelightNav — all sizes (icons only on mobile) */}
         <div className="flex">
           <LimelightNav
-            items={compact ? NAV_ITEMS.map(({ label, ...rest }) => ({ ...rest })) : NAV_ITEMS}
-            defaultActiveIndex={0}
+            key={pathname}
+            items={compact ? navItems.map(({ label, ...rest }) => ({ ...rest })) : navItems}
+            defaultActiveIndex={pathname === WHY_PATH ? NAV_ITEMS.findIndex(i => i.id === "why") : 0}
             isDark={!scrolled || isDark}
             compact={compact}
             className={
@@ -108,7 +123,7 @@ export default function Navbar() {
 
         {/* CTA — desktop only */}
         <button
-          onClick={() => scrollTo("contact")}
+          onClick={() => goTo("contact")}
           className="hidden md:flex items-center gap-2"
           style={{
             background: textColor, color: scrolled && !isDark ? "#fff" : "#000",
@@ -140,8 +155,8 @@ export default function Navbar() {
           {/* Spacer for the fixed toggle button */}
           <div style={{ height: 56 }} />
           <div style={{ display: "grid", gap: 4 }}>
-            {NAV_ITEMS.map(item => (
-              <button key={item.id} onClick={() => { setOpen(false); item.onClick?.(); }} style={{
+            {navItems.map(item => (
+              <button key={item.id} onClick={() => { setOpen(false); item.onClick(); }} style={{
                 display: "flex", alignItems: "center", gap: 12, width: "100%", textAlign: "left",
                 background: "none", border: "none", cursor: "pointer",
                 padding: "14px 8px", fontSize: 22, fontWeight: 600,
@@ -153,7 +168,7 @@ export default function Navbar() {
               </button>
             ))}
           </div>
-          <button onClick={() => { setOpen(false); scrollTo("contact"); }} style={{
+          <button onClick={() => { setOpen(false); goTo("contact"); }} style={{
             width: "100%", padding: 16,
             background: "#fff", color: "#000",
             border: "none", cursor: "pointer", fontSize: 16, fontWeight: 600,
@@ -169,12 +184,12 @@ export default function Navbar() {
     {/* Mobile burger — outside header so backdrop-filter doesn't break fixed positioning */}
     <button
       onClick={() => setOpen(!open)}
-      className="md:hidden"
+      className="flex md:hidden"
       style={{
         position: "fixed", top: 24, right: 20, zIndex: 60,
         background: "none", border: "none",
         cursor: "pointer",
-        display: "flex", alignItems: "center", justifyContent: "center",
+        alignItems: "center", justifyContent: "center",
         padding: 4,
       }}
       aria-label={open ? "Close menu" : "Open menu"}
