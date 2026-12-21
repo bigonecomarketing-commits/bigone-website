@@ -7,7 +7,7 @@ import styles from "./page.module.css";
 
 const TITLE = "Why You Need Us | BigOne Agency";
 const DESCRIPTION =
-  "Drivers, brokers and shippers look your trucking company up before they call. See how BigOne makes sure what they find is worth calling.";
+  "BigOne finds, screens and hires drivers for trucking companies, audits your hiring, and turns leads into people worth calling.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -24,49 +24,38 @@ export const metadata: Metadata = {
   twitter: { card: "summary", title: TITLE, description: DESCRIPTION },
 };
 
-const AUDIENCES = [
+const REASONS = [
   {
-    who: "Drivers",
-    check: "Your pay, your miles, your trucks, and whether anyone has posted this month.",
-    build: "An Instagram with pay, routes and contacts pinned on top, and reels filmed with your own fleet.",
+    title: "Recruiting",
+    problem: "A truck without a driver costs you money every day it sits.",
+    answer: "We run the search for drivers, so new applicants keep coming while you run the loads.",
   },
   {
-    who: "Brokers",
-    check: "Whether you are a real carrier, with a working website and a number that gets answered.",
-    build: "A fast website that shows your equipment, your lanes and your team, and turns visits into calls.",
+    title: "Hiring audit",
+    problem: "Drivers apply, then disappear, and nobody knows at which step.",
+    answer: "We go through your hiring from the first ad to the first day and show you what to fix.",
   },
   {
-    who: "Shippers",
-    check: "Whether they can trust you with their freight more than the other carriers they have open.",
-    build: "A brand that looks established, and outreach that puts your name in front of them early.",
-  },
-];
-
-const OPTIONS = ["In-house hire", "General agency", "BigOne"];
-
-const COMPARISON = [
-  {
-    label: "Knows trucking",
-    values: ["Depends on who you hire", "Learns it on your account", "Works only with logistics, for 5 years"],
+    title: "Lead handling",
+    problem: "A lead that waits until tomorrow has already called another carrier.",
+    answer: "We answer, follow up and keep every lead moving until it is a yes or a no.",
   },
   {
-    label: "What you get",
-    values: ["One person's skills", "The services they offer everyone", "Social, video, website, leads, design and brand faces"],
+    title: "Lead quality",
+    problem: "A long list of names is useless if most of them can't drive for you.",
+    answer: "We filter leads against your requirements before they reach your recruiter.",
   },
   {
-    label: "Filming your fleet",
-    values: ["You organize the crew", "Usually a separate project", "On-site shoots and drone, edited by us"],
-  },
-  {
-    label: "Your time",
-    values: ["You manage it every day", "You explain the industry first", "You talk to one team"],
+    title: "Full hiring",
+    problem: "Ads, calls, paperwork and onboarding pull your office away from dispatch.",
+    answer: "We help with the whole process, from the first call until the driver is hired.",
   },
 ];
 
-const FACTS = [
-  { value: "15+", label: "logistics clients" },
-  { value: "5 years", label: "in logistics marketing" },
-  { value: "$150K", label: "revenue generated" },
+const PLANS = [
+  { drivers: 5,  note: "For a small fleet filling its empty trucks." },
+  { drivers: 15, note: "For a carrier that is adding trucks." },
+  { drivers: 20, note: "For a fleet that hires every week." },
 ];
 
 export default function WhyYouNeedUs() {
@@ -78,8 +67,8 @@ export default function WhyYouNeedUs() {
             Why you <span>need us.</span>
           </h1>
           <p>
-            Drivers, brokers and shippers look you up before they call.
-            We make sure what they find is worth calling.
+            Trucks only earn when someone is driving them.
+            We find the drivers, screen them and help you hire them.
           </p>
           <a href="#contact" className={styles.cta}>
             Get in touch
@@ -100,61 +89,40 @@ export default function WhyYouNeedUs() {
       <section className="resp-section">
         <div className="resp-container">
           <h2 className={styles.heading}>
-            They check you first.
+            Five reasons<br />carriers call us.
           </h2>
-          <div className={styles.audiences}>
-            {AUDIENCES.map(a => (
-              <article key={a.who} className={styles.audience}>
-                <h3>{a.who}</h3>
-                <div>
-                  <h4>What they look for</h4>
-                  <p>{a.check}</p>
-                </div>
-                <div className={styles.build}>
-                  <h4>What we build</h4>
-                  <p>{a.build}</p>
-                </div>
+          <div className={styles.reasons}>
+            {REASONS.map(r => (
+              <article key={r.title} className={styles.reason}>
+                <h3>{r.title}</h3>
+                <p>{r.problem}</p>
+                <p className={styles.answer}>{r.answer}</p>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className={`resp-section ${styles.compareSection}`}>
+      <section className={`resp-section ${styles.plansSection}`}>
         <div className="resp-container">
           <h2 className={styles.heading}>
-            Three ways to<br />get marketing done.
+            How many drivers<br />do you need?
           </h2>
-          <table className={styles.compare}>
-            <thead>
-              <tr>
-                <td />
-                {OPTIONS.map(o => <th key={o} scope="col">{o}</th>)}
-              </tr>
-            </thead>
-            <tbody>
-              {COMPARISON.map(row => (
-                <tr key={row.label}>
-                  <th scope="row">{row.label}</th>
-                  {row.values.map((v, i) => (
-                    <td key={OPTIONS[i]} data-option={OPTIONS[i]}>{v}</td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <div className={styles.plans}>
+            {PLANS.map(p => (
+              <article key={p.drivers} className={styles.plan}>
+                <h3>
+                  <strong>{p.drivers}</strong> drivers a month
+                </h3>
+                <p>{p.note}</p>
+                <a href="#contact" aria-label={`Get a quote for ${p.drivers} drivers a month`}>
+                  Get a quote
+                  <ArrowRight size={16} aria-hidden />
+                </a>
+              </article>
+            ))}
+          </div>
         </div>
-      </section>
-
-      <section className={`resp-section ${styles.factsSection}`}>
-        <dl className={`resp-container ${styles.facts}`}>
-          {FACTS.map(f => (
-            <div key={f.label}>
-              <dt>{f.label}</dt>
-              <dd>{f.value}</dd>
-            </div>
-          ))}
-        </dl>
       </section>
 
       <Clients />

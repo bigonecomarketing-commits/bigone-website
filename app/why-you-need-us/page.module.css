@@ -91,106 +91,87 @@
   margin-bottom: clamp(36px, 5vw, 88px);
 }
 
-/* ── Who checks you ── */
-.audience {
+/* ── Reasons ── */
+.reason {
   display: grid;
   grid-template-columns: 1.1fr 1fr 1fr;
   gap: clamp(24px, 4vw, 96px);
   padding: clamp(28px, 3vw, 60px) 0;
   border-top: 1px solid var(--gray-200);
 }
-.audience:last-child { border-bottom: 1px solid var(--gray-200); }
+.reason:last-child { border-bottom: 1px solid var(--gray-200); }
 
-.audience h3 {
+.reason h3 {
   font-family: var(--font-display);
   font-size: clamp(1.75rem, 3vw, 4.5rem);
   font-weight: 700;
   letter-spacing: -0.035em;
   line-height: 1.1;
 }
-.audience h4 {
-  margin-bottom: 8px;
-  font-size: clamp(14px, 1vw, 20px);
-  font-weight: 500;
-  color: var(--gray-500);
-}
-.audience p {
+.reason p {
   max-width: 34em;
   font-size: clamp(16px, 1.2vw, 24px);
   line-height: 1.6;
   color: var(--gray-600);
 }
-.build p {
+.reason .answer {
   font-weight: 500;
   color: var(--black);
 }
 
-/* ── Comparison ── */
-.compareSection { background: var(--gray-100); }
+/* ── Plans ── */
+.plansSection { background: var(--gray-100); }
 
-.compare {
-  width: 100%;
-  table-layout: fixed;
-  border-collapse: separate;
-  border-spacing: 0;
-  font-size: clamp(15px, 1.15vw, 23px);
-  line-height: 1.5;
-  text-align: left;
-}
-.compare th,
-.compare td {
-  padding: clamp(18px, 1.8vw, 36px) clamp(16px, 2vw, 40px);
-  vertical-align: top;
-}
-.compare tbody th {
-  padding-left: 0;
-  font-weight: 600;
-}
-.compare tbody td { color: var(--gray-600); }
-.compare tbody th,
-.compare tbody td { border-top: 1px solid var(--gray-300); }
-
-.compare thead th {
-  font-family: var(--font-display);
-  font-size: clamp(1.1rem, 1.6vw, 2.2rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-.compare th:last-child,
-.compare tbody td:last-child {
-  background: #111114;
-  color: #fff;
-  border-color: rgba(255, 255, 255, 0.14);
-}
-.compare thead th:last-child { border-radius: 16px 16px 0 0; }
-.compare tbody tr:last-child td:last-child { border-radius: 0 0 16px 16px; }
-.compare tbody td:last-child { font-weight: 500; }
-
-/* ── Facts ── */
-.page .factsSection { padding-bottom: 0 !important; }
-.facts {
+.plans {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 32px;
 }
-.facts > div {
+.plan {
   display: flex;
-  flex-direction: column-reverse;
-  justify-content: flex-end;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0 clamp(20px, 3vw, 64px);
+  border-left: 1px solid var(--gray-300);
 }
-.facts dd {
+.plan:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+.plan h3 {
+  font-size: clamp(16px, 1.35vw, 26px);
+  font-weight: 600;
+}
+.plan strong {
+  display: block;
   font-family: var(--font-display);
-  font-size: clamp(2.5rem, 6.5vw, 10rem);
+  font-size: clamp(5rem, 13vw, 19rem);
   font-weight: 700;
-  letter-spacing: -0.045em;
-  line-height: 1.05;
+  letter-spacing: -0.06em;
+  line-height: 0.95;
 }
-.facts dt {
-  margin-top: 8px;
-  font-size: clamp(15px, 1.2vw, 24px);
+.plan p {
+  max-width: 22em;
+  margin: 8px 0 clamp(20px, 2vw, 40px);
+  font-size: clamp(15px, 1.15vw, 23px);
+  line-height: 1.55;
   color: var(--gray-600);
 }
+.plan a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding: 13px 24px;
+  border-radius: 9999px;
+  background: var(--black);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.plan a:hover { background: var(--gray-700); }
+.plan a:focus-visible { outline: 2px solid var(--black); outline-offset: 3px; }
 
 /* ── Tablet and phone ── */
 @media (max-width: 900px) {
@@ -208,54 +189,19 @@
     margin-bottom: 24px;
   }
 
-  .audience {
+  .reason {
     grid-template-columns: 1fr;
-    gap: 18px;
+    gap: 14px;
   }
-
-  /* Each comparison row becomes its own block, BigOne's answer last */
-  .compare thead {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-  .compare,
-  .compare tbody,
-  .compare tr,
-  .compare tbody th,
-  .compare tbody td { display: block; }
-  .compare tr { margin-bottom: 36px; }
-  .compare tr:last-child { margin-bottom: 0; }
-  .compare tbody th {
-    padding: 0 0 12px;
-    border-top: 0;
-    font-family: var(--font-display);
-    font-size: 1.35rem;
-    letter-spacing: -0.02em;
-  }
-  .compare tbody td {
-    display: grid;
-    grid-template-columns: 7.5em 1fr;
-    gap: 12px;
-    padding: 14px 0;
-  }
-  .compare tbody td::before {
-    content: attr(data-option);
-    color: var(--gray-500);
-  }
-  .compare tbody td:last-child {
-    padding: 16px;
-    border-radius: 12px;
-  }
-  .compare tbody td:last-child::before { color: rgba(255, 255, 255, 0.7); }
 }
 
-@media (max-width: 560px) {
-  .facts {
-    grid-template-columns: 1fr;
-    gap: 24px;
+@media (max-width: 720px) {
+  .plans { grid-template-columns: 1fr; }
+  .plan,
+  .plan:first-child {
+    padding: 28px 0;
+    border-left: 0;
+    border-top: 1px solid var(--gray-300);
   }
 }
 
